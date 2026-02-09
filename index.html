@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eco Waste Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e8f5e9;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 { color: #2e7d32; }
+    input, button {
+      padding: 10px;
+      margin: 8px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>🌍 Eco Waste Tracker</h1>
+    <p>Enter waste recycled today (in kg)</p>
+
+    <input type="number" id="waste" placeholder="e.g. 2" />
+    <br>
+    <button onclick="addWaste()">Add</button>
+
+    <h3>Total Waste Recycled:</h3>
+    <p id="total">0 kg</p>
+  </div>
+
+  <script>
+    let totalWaste = 0;
+
+    function addWaste() {
+      let value = document.getElementById("waste").value;
+      if (value === "") return alert("Enter a value!");
+
+      totalWaste += parseFloat(value);
+      document.getElementById("total").innerText = totalWaste + " kg";
+      document.getElementById("waste").value = "";
+    }
+  </script>
+
+</body>
+</html>
